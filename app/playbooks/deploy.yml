@@ -1,0 +1,18 @@
+---
+- name: Deploying OneLab (1.27.0)
+  hosts: localhost
+  vars:
+    onelab_path: '../../../../../onelab'
+  
+  # Call from ./installation/latest/app/playbooks/deploy.yml
+
+  tasks:
+    # Load configuration
+    - include_vars:
+        file: "{{ onelab_path }}/configurations.yml"
+
+    # Start proxy
+    - include_tasks: ./tasks/start-proxy.yml
+
+    # Start OneLab
+    - include_tasks: ./tasks/start-onelab.yml

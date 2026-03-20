@@ -1,0 +1,6 @@
+---
+- name: Stopping OneLab
+  shell: |
+    docker stack rm onelab
+    sleep 30
+  become: true

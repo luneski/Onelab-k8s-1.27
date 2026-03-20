@@ -1,0 +1,5 @@
+.env
+.env.*
+*.local.yaml
+.DS_Store
+Thumbs.db

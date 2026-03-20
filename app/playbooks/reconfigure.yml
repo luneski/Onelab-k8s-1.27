@@ -1,0 +1,15 @@
+---
+- name: Reconfiguring OneLab (1.27.0)
+  hosts: localhost
+  vars:
+    main_path: '../../../../..'
+    onelab_path: '../../../../../onelab'
+    
+  # Call from ./installation/latest/app/playbooks/reconfigure.yml
+
+  tasks:
+    # Load configuration
+    - include_vars: 
+        file: "{{ onelab_path }}/configurations.yml"
+
+    - include_tasks: "{{ onelab_path }}/installation/latest/app/playbooks/tasks/reconfigure-task.yml"

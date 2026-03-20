@@ -1,0 +1,6 @@
+---
+- name: Starting Proxy
+  shell: |
+    docker stack deploy onelab_proxy --compose-file {{ onelab_path }}/proxy/docker-compose.yml
+    sleep 10
+  become: true

@@ -1,0 +1,6 @@
+---
+- name: Stopping Proxy
+  shell: |
+    docker stack rm onelab_proxy
+    sleep 20
+  become: true

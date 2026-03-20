@@ -1,0 +1,12 @@
+---
+- name: Stopping OneLab (1.27.0)
+  hosts: localhost
+  vars:
+    onelab_path: '../../../../../onelab'
+
+  # Call from ./installation/latest/app/playbooks/stop.yml
+
+  tasks:
+    - include_tasks: ./tasks/stop-onelab.yml
+
+    - include_tasks: ./tasks/stop-proxy.yml

@@ -1,0 +1,7 @@
+---
+# Check if Docker images are existing locally
+- name: Checking local Docker images bundle
+  stat:
+    path: "{{ main_path }}/onelab-images-1.27.0.tar.gz"
+    get_checksum: no
+  register: docker_images_tar

@@ -1,0 +1,6 @@
+---
+- name: Stopping database service
+  shell: |
+    {{ compose_command }} -f {{ onelab_path }}/docker-compose.yml down
+    sleep 30
+  become: true
