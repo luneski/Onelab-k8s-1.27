@@ -76,7 +76,7 @@ spec:
         {{- if .config }}
         - name: configurations
           secret:
-            secretName: onelab-configurations
+            secretName: {{ include "onelab.configurationSecretName" $root }}
         {{- end }}
         {{- if eq $root.Values.persistence.mode "hostPath" }}
         {{- if has "logs" .mounts }}
