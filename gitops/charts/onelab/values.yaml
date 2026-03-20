@@ -18,6 +18,14 @@ images:
 imagePullSecrets: []
 # - name: hub-andrewalliance
 
+# Same defaults as app/playbooks/tasks/manage-images.yml (docker login before pull).
+registry:
+  createPullSecret: false
+  pullSecretName: hub-andrewalliance
+  server: hub.andrewalliance.com
+  username: public
+  password: Andrew01..Release
+
 # hostPath: matches typical single-node Swarm-style install (shared /data and /logs).
 # Use persistence.mode: pvc + a ReadWriteMany class for multi-node shared storage.
 persistence:
@@ -33,7 +41,7 @@ persistence:
 
 postgresql:
   auth:
-    password: "changeme-use-strong-password"
+    password: "DBPasswordPlaceholder"
   resources: {}
 
 redis:
@@ -50,6 +58,7 @@ rabbitmq:
     fullchain: ""
 
 syncWaves:
+  registry: "-5"
   postgres: "-3"
   statefulDeps: "-2"
   apps: "0"
@@ -59,12 +68,12 @@ onelab:
   mailer:
     noreply: "no-reply@andrewalliance.com"
   secrets:
-    authTokenKey: "replace-auth-token-key"
-    monitoringToken: "replace-monitoring-token"
-    rabbitToken: "replace-rabbit-token"
+    authTokenKey: "TokenAuthPlaceholder"
+    monitoringToken: "TokenMonitoringPlaceholder"
+    rabbitToken: "TokenRabbitPlaceholder"
   intercom:
-    appid: ""
-    secret: "replace-intercom-secret"
+    appid: "zxvgsagz"
+    secret: "QUw2jEV8utIpe9DeYjOqBjhBY9VxjXddKUCISUNu"
 
 features:
   ldapWorker: false
