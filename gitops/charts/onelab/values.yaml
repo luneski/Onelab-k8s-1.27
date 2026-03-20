@@ -97,6 +97,9 @@ ingress:
   annotations: {}
   tls: false
   tlsSecretName: ""
+  certManager:
+    # When set, adds cert-manager.io/cluster-issuer annotation (TLS secret is created automatically).
+    clusterIssuer: ""
 
 # Replica counts (api.apidevice etc. override defaults in templates/workloads.yaml via this map)
 replicas:
