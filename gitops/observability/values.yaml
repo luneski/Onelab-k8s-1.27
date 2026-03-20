@@ -87,7 +87,17 @@ promtail:
       mountPath: /onelab-host-logs
       readOnly: true
 
-# Grafana Ingress: align host/TLS with gitops/values/k3s-example.yaml ingress (Traefik + cert-manager).
+# Named Ingress grafana-onelab (templates/ingress-grafana-onelab.yaml). Grafana subchart ingress is disabled.
+grafanaOnelabIngress:
+  enabled: true
+  className: traefik
+  host: grafana.k8s.selair.it
+  tls: true
+  tlsSecretName: grafana-tls-k8s-selair
+  clusterIssuer: letsencrypt-prod
+  servicePort: 80
+  annotations: {}
+
 grafana:
   adminUser: admin
   adminPassword: changeme
@@ -102,18 +112,7 @@ grafana:
       domain: grafana.k8s.selair.it
       root_url: https://grafana.k8s.selair.it/
   ingress:
-    enabled: true
-    ingressClassName: traefik
-    annotations:
-      cert-manager.io/cluster-issuer: letsencrypt-prod
-    hosts:
-      - grafana.k8s.selair.it
-    path: /
-    pathType: Prefix
-    tls:
-      - secretName: grafana-tls-k8s-selair
-        hosts:
-          - grafana.k8s.selair.it
+    enabled: false
   datasources:
     datasources.yaml:
       apiVersion: 1
