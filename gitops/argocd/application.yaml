@@ -2,7 +2,7 @@
 # Requires Argo CD 2.6+ (spec.sources). Ensure repoURL matches your remote.
 #
 # If you already had this Application with spec.source only, kubectl apply may not drop
-# source — see README.md in this folder and jsonpatch-multisource.json.
+# source — see gitops/README.md (Migrating spec.source → spec.sources) and jsonpatch-multisource.json.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
